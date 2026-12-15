@@ -17,6 +17,10 @@ class Historico:
         # Fornecido: C++ usa size_t; Python precisa rejeitar negativos.
         if limite < 0:
             raise ValueError("limite deve ser nao negativo")
-        # TODO 02: até limite leituras em nova lista, na ordem de chegada.
+        # Etapa 02: até limite leituras em nova lista, na ordem de chegada.
         # Não remover elementos do histórico original.
-        return []
+        # Fronteira: self._leituras[-0:] devolveria TUDO, então o início é
+        # calculado; max(..., 0) cobre limite maior que a quantidade.
+        inicio = max(len(self._leituras) - limite, 0)
+        # O fatiamento cria outra lista que compartilha as Medicao imutáveis.
+        return self._leituras[inicio:]
